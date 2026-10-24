@@ -453,3 +453,18 @@
 - [ ] Garder l'image de scène pour la future narration lue par-dessus : fermer l'image coupe la narration automatique et le joueur lit le récit lui-même
 - [x] Afficher le code d'invitation dans le panneau du MJ, avec un bouton pour le copier (2026-10-24)
 - [ ] Vérifier avec un vrai compte MJ (pas l'admin) que le code d'invitation s'affiche dans le panneau du MJ, et qu'un joueur ne le voit pas
+
+## Retours de la partie à deux (2026-10-24) — MJ automatique
+- [ ] Raccourcir le récit du panneau de droite à un résumé de deux lignes (le texte entier reste sur l'image de scène), pour que tout tienne sans défiler
+- [ ] Remplacer le bouton « Continuer » qui fait avancer tout le monde par un « J'ai lu, je suis prêt » : la suite vient quand tous sont prêts (ou après un délai)
+- [ ] Poser d'office le pion de chaque héros sur le plateau au début d'une aventure du MJ automatique (aujourd'hui seulement à la main, donc jamais en pratique)
+- [ ] Lancer à l'écran les dés de dégâts après une attaque réussie, et aussi pour les sorts qui touchent à coup sûr (Projectiles magiques, Boule de feu), pour voir si le coup est fort ou faible
+- [ ] Expliquer dans le combat qu'un 19 touche mais que les dégâts se lancent à part (seul le 20 double les dés), ou décider avec Quentin d'un bonus de dégâts pour un jet très haut
+- [ ] Afficher au milieu du plateau les derniers résultats (« Machin a fait 17 », trois ou quatre lignes qui défilent), avec un réglage pour les cacher, comme les dégâts affichés dans Diablo
+- [ ] Rendre plus visibles les boutons qui replient les panneaux de gauche, de droite et du bas (mode plein écran)
+- [ ] Vérifier à 4 ou 5 joueurs que les ennemis restent un vrai défi (aujourd'hui chaque héros en plus ajoute 100 % des PV des ennemis et des attaques en plus), et ajouter des ennemis en plus si un seul gros ennemi ne suffit pas
+- [ ] Donner plus de choix et de liberté dans les aventures toutes prêtes (plus de votes qui changent la suite, plus de façons de régler une scène)
+- [ ] Phase Exploration (gros chantier) : grande carte de donjon découverte salle par salle avec brouillard de guerre, pions déplacés par les joueurs, objets à trouver dans les coins, portes
+- [ ] Phase Exploration : surprise au combat (le groupe surprend les ennemis s'il approche discrètement, ou se fait surprendre), d'après un jet de discrétion ou de perception
+- [ ] Phase Exploration : ville à visiter (taverne, boutiques, PNJ alliés à qui parler, quêtes à prendre)
+- [ ] Phase Exploration : permettre au groupe de se séparer un temps (une équipe à gauche, une à droite) puis de se retrouver, sans que chacun fasse toute l'histoire dans son coin

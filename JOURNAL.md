@@ -1,5 +1,11 @@
 # Journal
 
+## 2026-10-24 — Retours de la partie à deux notés
+- Partie en MJ automatique à deux : le multijoueur marche ; retours notés au TODO (récit trop long à droite, « Continuer » qui avance pour tous, pas de pions, dés de dégâts invisibles, plateau peu utile, manque d'exploration et de surprise)
+- Pions absents : le pion d'un héros ne se pose qu'à la main, le MJ automatique ne le pose jamais
+- « Un 19 qui ne tue pas » : le jet ne décide que de toucher, les dégâts sont lancés à part sans être montrés, seul le 20 double les dés
+Reste ouvert : choisir avec Quentin par quoi commencer
+
 ## 2026-10-24 — Code d'invitation dans le panneau du MJ
 - Le code de la table s'affiche en haut du panneau du MJ, avec un bouton « Copier » (`components/gm/GMPanel.tsx`) : plus besoin de repasser par la liste des salles pour inviter
 - Le code vient de la liste des salles du serveur, qui ne le donne qu'au MJ : un joueur ne le voit jamais
