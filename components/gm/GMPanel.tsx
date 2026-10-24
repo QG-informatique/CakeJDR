@@ -1,8 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useBroadcastEvent, useOthers, useRoom, useStorage } from '@liveblocks/react'
-import { Crown, Dices, FileText, Pencil, Sparkles, Star, Target, X } from 'lucide-react'
+import { Check, Copy, Crown, Dices, FileText, Pencil, Sparkles, Star, Target, X } from 'lucide-react'
 import { useT } from '@/lib/useT'
 import {
   CHECK_DC_MIN,
@@ -19,6 +19,7 @@ import { POOL_DICE_MAX, checkRules, dcMax, fromD20, rollSpec } from '@/lib/check
 import { checkDiceText } from '@/lib/checkText'
 import { DICE_TYPES } from '@/lib/dicePayload'
 import { postCheck } from '@/components/checks/postCheck'
+import { fetchRooms } from '@/lib/roomsApi'
 import AdventureLauncher from '@/components/autogm/AdventureLauncher'
 import TableSettings from '@/components/gm/TableSettings'
 import { useGameSystem, useRoomSettings } from '@/lib/roomSettings'
@@ -91,6 +92,8 @@ export default function GMPanel({ viewingConnectionId, onOpenSheet, onBackToOwn,
           <X size={14} />
         </button>
       </div>
+
+      <InviteCode />
 
       <section className="flex flex-col gap-1.5">
         <div className="flex items-center gap-2">
@@ -658,5 +661,42 @@ function PendingChecks() {
         })}
       </ul>
     </section>
+  )
+}
+
+/** Code d'invitation de la table, à copier pour l'envoyer aux joueurs. */
+function InviteCode() {
+  const t = useT()
+  const room = useRoom()
+  const [code, setCode] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    let alive = true
+    fetchRooms()
+      .then((rooms) => {
+        if (alive) setCode(rooms.find((r) => r.id === room.id)?.joinCode ?? null)
+      })
+      .catch(() => {})
+    return () => {
+      alive = false
+    }
+  }, [room.id])
+
+  if (!code) return null
+  const copy = () => {
+    void navigator.clipboard?.writeText(code)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1500)
+  }
+  return (
+    <div className="ui-well flex items-center gap-2 px-3 py-2" title={t('inviteCodeTitle')}>
+      <span className="ui-label !text-[10px]">{t('roomInviteCode')}</span>
+      <span className="font-mono text-base tracking-[0.2em] text-accent-soft">{code}</span>
+      <button type="button" onClick={copy} className="ui-btn ui-btn-ghost ml-auto !min-h-7 !px-2 text-xs">
+        {copied ? <Check size={13} /> : <Copy size={13} />}
+        {copied ? t('codeCopied') : t('copyCode')}
+      </button>
+    </div>
   )
 }

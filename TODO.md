@@ -451,3 +451,5 @@
 - [x] MJ automatique : retirer les choix cliquables posés sur l'image de scène et le bouton « Fermer pour tous » ; chacun ferme l'image pour lui, les choix se font dans le récit à droite (le bouton reste pour une image montrée à la main par un MJ humain)
 - [ ] Vérifier en partie que l'image de scène n'a plus de choix ni de « Fermer chez tout le monde », et que le vote se fait dans le récit
 - [ ] Garder l'image de scène pour la future narration lue par-dessus : fermer l'image coupe la narration automatique et le joueur lit le récit lui-même
+- [x] Afficher le code d'invitation dans le panneau du MJ, avec un bouton pour le copier (2026-10-24)
+- [ ] Vérifier avec un vrai compte MJ (pas l'admin) que le code d'invitation s'affiche dans le panneau du MJ, et qu'un joueur ne le voit pas
