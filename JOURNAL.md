@@ -1,5 +1,11 @@
 # Journal
 
+## 2026-11-19 — Rangement de C:\DEV : nouveaux chemins
+- Projet déplacé de `C:\DEV\CakeJDR` vers `C:\DEV\Sites web\Site CakeJDR` ; chemins vers `CakeJDR-themes` et `CakeJDR-V2` passés dans `C:\DEV\Archives\` (`PLAN-REFONTE.md`, `TODO.md`), commentaire de `components/ui/CreditQG.tsx` pointé vers `Sites web\CLAUDE.md`
+- Aucun chemin en dur dans les scripts, `package.json`, `.claude/launch.json` ni les `.env` ; `npm test` passe depuis le nouveau dossier
+- Anciennes entrées du journal laissées telles quelles (historique)
+Reste ouvert : la nouvelle règle dit « pas de crédit QG sur les sites perso », or CakeJDR l'affiche, en attente de la décision de Quentin
+
 ## 2026-10-24 — Retours de la partie à deux notés
 - Partie en MJ automatique à deux : le multijoueur marche ; retours notés au TODO (récit trop long à droite, « Continuer » qui avance pour tous, pas de pions, dés de dégâts invisibles, plateau peu utile, manque d'exploration et de surprise)
 - Pions absents : le pion d'un héros ne se pose qu'à la main, le MJ automatique ne le pose jamais

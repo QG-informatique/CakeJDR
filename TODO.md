@@ -8,6 +8,7 @@
 - [x] Accès aux tables : invitations seules, le mot de passe de table est retiré
 - [x] Modèles de fiche : bibliothèque du MJ réutilisable entre tables (chantier pour plus tard)
 - [x] Tables inactives : supprimées après 6 mois sans visite, MJ prévenu dans le menu à 5 mois, salle de démo exclue
+- [ ] Décider avec Quentin s'il faut retirer le crédit QG Informatique (`components/ui/CreditQG.tsx`) : depuis le rangement du 18/11/2026, la règle des sites dit « pas de crédit sur les sites perso »
 
 ## Phase 1 — identité (Clerk + Neon)
 - [x] Créer la base Neon et reporter `DATABASE_URL` dans `.env.local`
@@ -318,7 +319,7 @@
 - [ ] Faire relire Ardoise par Quentin sur un vrai écran et un téléphone, ajuster les couleurs si besoin
 - [x] Faire de la maquette V2 un second thème (phase 6) — thème « Nocturne », couleurs de la V2
 - [ ] Faire relire le thème « Nocturne » (couleurs de la V2) par Quentin et dire s'il remplace Classique
-- [x] Faire du pack « Papier & Sauge » (thème clair, accent vert sauge) un thème : maquettes et couleurs dans `C:\DEV\CakeJDR-themes\CakeJDR-theme-papier-sauge` (fait : `app/themes.css`, choix « Papier & Sauge » du sélecteur)
+- [x] Faire du pack « Papier & Sauge » (thème clair, accent vert sauge) un thème : maquettes et couleurs dans `C:\DEV\Archives\CakeJDR-themes\CakeJDR-theme-papier-sauge` (fait : `app/themes.css`, choix « Papier & Sauge » du sélecteur)
 - [ ] Faire relire le thème clair « Papier & Sauge » par Quentin (menu, table, téléphone)
 
 ## Bibliothèque partagée — avant le public
@@ -327,7 +328,7 @@
 - [ ] Vérifier sur le site en ligne qu'on reste connecté d'un jour à l'autre (session de 30 jours dans `auth.ts`)
 
 ## Maquette V2 (ChatGPT) — après le rework
-- [x] Copier la maquette V2 hors du dossier caché de Codex — copiée dans `C:\DEV\CakeJDR-V2` le 2026-10-04
+- [x] Copier la maquette V2 hors du dossier caché de Codex — copiée dans `C:\DEV\Archives\CakeJDR-V2` le 2026-10-04
 - [ ] Trier avec Quentin ce qu'on garde de la V2 (bibliothèque de visuels, pions détourés sur la carte, barre de PV, menu en liste, style sobre)
 - [x] Convertir en WebP les visuels V2 retenus (PNG de ~2,5 Mo chacun, 53 Mo au total) avant de les intégrer
 

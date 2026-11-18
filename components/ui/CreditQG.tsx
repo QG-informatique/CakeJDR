@@ -1,7 +1,7 @@
 /**
  * Crédit QG Informatique.
  *
- * Règle commune à tous les projets (`C:\DEV\CLAUDE.md`) : discret, mais
+ * Règle des sites (`C:\DEV\Sites web\CLAUDE.md`) : discret, mais
  * toujours visible et jamais masqué derrière une interaction. Rendu par
  * `ClientLayout`, il apparaît donc sur tous les écrans.
  *

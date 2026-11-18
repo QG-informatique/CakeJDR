@@ -14,7 +14,7 @@ Les choix marqués **(par défaut)** sont appliqués sauf avis contraire de Quen
    - Ardoise : fond fixe, sans animation.
    - Classique : les dés roses qui montent (`RpgBackground`), toujours.
 2. **Les neuf autres fonds animés sont retirés du site.** Ils sont rangés dans
-   `C:\DEV\CakeJDR-themes\fonds-archives\` pour pouvoir les reprendre plus tard. Il ne reste
+   `C:\DEV\Archives\CakeJDR-themes\fonds-archives\` pour pouvoir les reprendre plus tard. Il ne reste
    plus de bouton qui change le fond : c'est ce bouton qui mettait des fonds de Classique
    dans Ardoise.
 3. **Nouvelles adresses.**
