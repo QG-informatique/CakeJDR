@@ -20,7 +20,7 @@ export default function SignInPanel({ error, redirectTo }: { error?: string; red
         </div>
         {error && (
           <p role="alert" className="m-0 w-full rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
-            {t('authSignInError')}
+            {t(error === 'blocked' ? 'authSignInBlocked' : 'authSignInError')}
           </p>
         )}
         <SignInButtons redirectTo={redirectTo} />

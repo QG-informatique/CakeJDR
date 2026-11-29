@@ -11,7 +11,10 @@
 - [ ] Décider avec Quentin s'il faut retirer le crédit QG Informatique (`components/ui/CreditQG.tsx`) : depuis le rangement du 18/11/2026, la règle des sites dit « pas de crédit sur les sites perso »
 - [x] (2026-11-29, MIT) Choisir une licence pour le code (MIT par exemple) et ajouter le fichier `LICENSE` : sans lui, personne n'a le droit de refaire sa version du site comme le promet le README
 - [x] (2026-11-29, webhook Discord `DISCORD_BUG_WEBHOOK_URL`) Décider avec Quentin s'il veut être prévenu à chaque bug signalé (webhook Discord gratuit, par exemple) : aujourd'hui il faut aller voir `/admin`
-- [ ] Créer le webhook Discord des bugs et coller son adresse dans Vercel (`DISCORD_BUG_WEBHOOK_URL`), puis redéployer : à faire par Quentin
+- [x] (2026-11-29, fait par Quentin) Créer le webhook Discord des bugs et coller son adresse dans Vercel (`DISCORD_BUG_WEBHOOK_URL`), puis redéployer : à faire par Quentin
+- [x] (2026-11-29) Ajouter au panel admin la liste des comptes avec « Bloquer » et les chiffres du site (Neon, Cloudinary)
+- [ ] Ajouter au panel admin les dernières images envoyées, avec suppression, quand il y aura plus de joueurs
+- [ ] Vérifier en ligne qu'un compte bloqué ne peut plus se connecter (bloquer un compte test, essayer, débloquer)
 
 ## Phase 1 — identité (Clerk + Neon)
 - [x] Créer la base Neon et reporter `DATABASE_URL` dans `.env.local`

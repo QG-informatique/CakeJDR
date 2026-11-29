@@ -21,6 +21,8 @@ import type { RoomInfoResponse } from '@/types/api'
 import { useConfirm } from '@/lib/useConfirm'
 import ConfirmDialog from '@/components/ui/ConfirmDialog'
 import BugReportsPanel from '@/components/admin/BugReportsPanel'
+import StatsPanel from '@/components/admin/StatsPanel'
+import UsersPanel from '@/components/admin/UsersPanel'
 
 type SortKey = 'createdAt' | 'lastActiveAt' | 'name' | 'usersConnected'
 
@@ -229,7 +231,13 @@ export default function AdminPage() {
           </div>
         </header>
 
+        <StatsPanel />
+
         <BugReportsPanel />
+
+        <UsersPanel />
+
+        <h2 className="mb-3 text-base font-semibold">Tables</h2>
 
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <input

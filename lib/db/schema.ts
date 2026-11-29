@@ -37,6 +37,12 @@ export const users = pgTable('users', {
   color: text('color').notNull().default('#1d4ed8'),
   /** Droits d'administration : remplace le mot de passe admin de la phase 0. */
   isAdmin: boolean('is_admin').notNull().default(false),
+  /**
+   * Date du blocage par l'admin, vide pour un compte normal. Un compte bloqué
+   * ne peut plus se connecter et ses requêtes sont traitées comme celles d'un
+   * visiteur. Colonne ajoutée par `scripts/add-users-blocked-column.mjs`.
+   */
+  blockedAt: timestamp('blocked_at', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [uniqueIndex('users_pseudo_lower_idx').on(sql`lower(${t.pseudo})`)])
 

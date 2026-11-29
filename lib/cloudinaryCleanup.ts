@@ -21,7 +21,7 @@ import { campaignImages, parseCampaign } from './autoGm/custom'
 
 const FOLDER = 'cakejdr'
 
-function resolveConfig() {
+export function resolveConfig() {
   let cloudName = process.env.CLOUDINARY_CLOUD_NAME || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
   let apiKey = process.env.CLOUDINARY_API_KEY
   let apiSecret = process.env.CLOUDINARY_API_SECRET

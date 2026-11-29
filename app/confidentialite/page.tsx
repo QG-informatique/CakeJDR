@@ -34,6 +34,11 @@ export default function ConfidentialitePage() {
           part sur le Discord privé de l&apos;éditeur pour qu&apos;il soit prévenu. Le message est
           supprimé une fois le problème traité.
         </li>
+        <li>
+          Si un compte sert à abuser du site (spam, contenus interdits, insultes), l&apos;éditeur
+          peut le bloquer : il ne peut plus se connecter, et la date du blocage est gardée avec
+          le compte. Rien d&apos;autre n&apos;est supprimé, et le compte peut être débloqué.
+        </li>
       </ul>
       <p>
         Ces données servent uniquement à faire fonctionner ton compte et tes tables. Pas de
@@ -73,7 +78,8 @@ export default function ConfidentialitePage() {
       <p>
         Tu peux supprimer ton compte toi-même, depuis le lien « Supprimer mon compte » en bas du
         menu : tes fiches et les tables dont tu es le MJ partent avec lui. Tu peux aussi demander à
-        consulter, corriger ou supprimer tes données en écrivant à <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Réponse sous un mois. Tu peux
+        consulter, corriger ou supprimer tes données en écrivant à <a href={`mailto:${CONTACT}`}>{CONTACT}</a>, y compris si ton
+        compte a été bloqué. Réponse sous un mois. Tu peux
         aussi adresser une réclamation à la CNIL (cnil.fr).
       </p>
     </LegalPage>

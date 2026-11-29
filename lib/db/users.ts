@@ -6,10 +6,25 @@ import { users } from './schema'
 
 export type AppUser = typeof users.$inferSelect
 
-/** Identifiant du compte connecté, ou `null` pour un visiteur. */
+/**
+ * Identifiant du compte connecté, ou `null` pour un visiteur.
+ * Un compte bloqué compte comme un visiteur, même avec une session encore valide.
+ */
 export async function currentUserId(): Promise<string | null> {
   const session = await auth()
-  return session?.user?.id ?? null
+  const id = session?.user?.id
+  if (!id) return null
+  return (await isBlocked(id)) ? null : id
+}
+
+/** Vrai si l'admin a bloqué ce compte depuis `/admin`. */
+export async function isBlocked(id: string): Promise<boolean> {
+  const rows = await db
+    .select({ blockedAt: users.blockedAt })
+    .from(users)
+    .where(eq(users.id, id))
+    .limit(1)
+  return !!rows[0]?.blockedAt
 }
 
 /**
@@ -26,6 +41,9 @@ export async function syncCurrentUser(): Promise<AppUser | null> {
   if (!id) return null
 
   const existing = await db.select().from(users).where(eq(users.id, id)).limit(1)
+  // Bloqué : la session reste valide jusqu'à son expiration, mais le compte
+  // n'est plus reconnu nulle part (tables, fiches, temps réel).
+  if (existing[0]?.blockedAt) return null
   if (existing.length > 0) return existing[0] ?? null
 
   // Pseudo proposé : celui du compte Google ou Discord, sinon le début de

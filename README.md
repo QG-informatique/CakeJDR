@@ -175,7 +175,7 @@ npm run db:push
 > [!WARNING]
 > `db:push` can change or drop existing tables. On a database that already
 > holds data, use the migration scripts in `scripts/` instead (for example
-> `create-creations-table.mjs`), which never delete anything.
+> `create-creations-table.mjs`, `add-users-blocked-column.mjs`), which never delete anything.
 
 Start the site:
 
@@ -232,7 +232,7 @@ Sign in once on the site, then run this in Neon's SQL editor:
 UPDATE users SET is_admin = true WHERE pseudo = 'YourNickname';
 ```
 
-The administrator can open the `/admin` page, which lists and manages every room.
+The administrator can open the `/admin` page (an **Admin** button appears in the room menu): site figures and free-tier usage (Neon, Cloudinary), bug reports, player accounts with a **Block** button (a blocked account can no longer sign in; nothing is deleted), and every room.
 
 ### 4. Deploy on Vercel
 

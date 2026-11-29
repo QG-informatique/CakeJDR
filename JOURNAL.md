@@ -1,5 +1,12 @@
 # Journal
 
+## 2026-11-29 — Panel admin : comptes à bloquer et chiffres du site
+- Liste des comptes (tables, fiches, dernière partie) avec « Bloquer » / « Débloquer » (`components/admin/UsersPanel.tsx`, `app/api/admin/users/route.ts`) ; le compte admin ne se bloque pas
+- Bloqué = connexion refusée avec un message dédié (`auth.ts`, `SignInPanel.tsx`), et session encore ouverte traitée comme un visiteur (`lib/db/users.ts`) ; rien n'est supprimé
+- Colonne `users.blocked_at` ajoutée à la base réelle par `scripts/add-users-blocked-column.mjs` (ajout seul, rien d'effacé), avant la mise en ligne
+- Chiffres : joueurs, tables, fiches, et jauges des offres gratuites Neon et Cloudinary (`components/admin/StatsPanel.tsx`, `app/api/admin/stats/route.ts`) ; page Confidentialité complétée
+Reste ouvert : images récentes à modérer, plus tard
+
 ## 2026-11-29 — Bouton « Admin » dans le menu des salles
 - Lien « Admin » à côté de « Atelier du MJ », affiché seulement au compte admin (`components/menu/MenuAccueil.tsx`), grâce à `isAdmin` ajouté au profil (`components/app/hooks/useProfile.ts`)
 - Affichage seulement : `/admin` et ses routes revérifient le compte côté serveur

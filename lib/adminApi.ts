@@ -62,3 +62,58 @@ export async function deleteBugReports(ids: string[]) {
   })
   return requireOk<ApiSuccess<{ deleted: number }>>(res)
 }
+
+export type AdminUser = {
+  id: string
+  /** `google` ou `discord`. */
+  provider: string
+  pseudo: string
+  isAdmin: boolean
+  blockedAt: string | null
+  createdAt: string
+  ownedRooms: number
+  joinedRooms: number
+  characters: number
+  /** Dernière activité dans une de ses tables, `null` s'il n'en a aucune. */
+  lastActiveAt: string | null
+}
+
+/** Comptes des joueurs, les plus récents d'abord. */
+export async function fetchAdminUsers() {
+  const res = await fetch('/api/admin/users', { cache: 'no-store' })
+  return requireOk<ApiSuccess<{ users: AdminUser[] }>>(res)
+}
+
+export async function setUserBlocked(id: string, blocked: boolean) {
+  const res = await fetch('/api/admin/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: blocked ? 'block' : 'unblock', id }),
+  })
+  return requireOk<ApiSuccess<{ id: string; blockedAt: string | null }>>(res)
+}
+
+export type AdminStats = {
+  users: number
+  usersWeek: number
+  blocked: number
+  rooms: number
+  roomsWeek: number
+  characters: number
+  creations: number
+  dbBytes: number
+  dbLimitBytes: number
+  /** `null` si Cloudinary n'est pas configuré ou n'a pas répondu. */
+  cloudinary: {
+    creditsUsed: number | null
+    creditsLimit: number | null
+    storageBytes: number | null
+    bandwidthBytes: number | null
+    images: number | null
+  } | null
+}
+
+export async function fetchAdminStats() {
+  const res = await fetch('/api/admin/stats', { cache: 'no-store' })
+  return requireOk<ApiSuccess<AdminStats>>(res)
+}

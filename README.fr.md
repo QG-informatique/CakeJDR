@@ -175,7 +175,7 @@ npm run db:push
 > [!WARNING]
 > `db:push` peut modifier ou effacer des tables existantes. Sur une base qui
 > contient déjà des données, utiliser plutôt les scripts de migration de
-> `scripts/` (par exemple `create-creations-table.mjs`), qui n'effacent rien.
+> `scripts/` (par exemple `create-creations-table.mjs`, `add-users-blocked-column.mjs`), qui n'effacent rien.
 
 Lancer le site :
 
@@ -232,7 +232,7 @@ Se connecter une première fois sur le site, puis, dans l'éditeur SQL de Neon :
 UPDATE users SET is_admin = true WHERE pseudo = 'VotrePseudo';
 ```
 
-L'administrateur accède à la page `/admin`, qui liste et gère toutes les salles.
+L'administrateur accède à la page `/admin` (un bouton **Admin** apparaît dans le menu des salles) : chiffres du site et place prise dans les offres gratuites (Neon, Cloudinary), bugs signalés, comptes des joueurs avec un bouton **Bloquer** (un compte bloqué ne peut plus se connecter ; rien n'est supprimé), et toutes les salles.
 
 ### 4. Mettre en ligne sur Vercel
 

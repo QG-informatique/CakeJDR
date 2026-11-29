@@ -59,6 +59,20 @@ export const { handlers, auth } = NextAuth({
   // Vercel garantit l'en-tête Host ; en local, il faut l'accepter aussi.
   trustHost: true,
   callbacks: {
+    // Compte bloqué depuis /admin : la connexion est refusée avec un message
+    // dédié sur /connexion. Une panne de la base ne bloque personne.
+    async signIn({ account }) {
+      if (!account || account.provider === 'dev') return true
+      try {
+        const { isBlocked } = await import('@/lib/db/users')
+        if (await isBlocked(`${account.provider}:${account.providerAccountId}`)) {
+          return '/connexion?error=blocked'
+        }
+      } catch (e) {
+        console.error('signIn blocked check', e)
+      }
+      return true
+    },
     jwt({ token, account, user }) {
       // Identifiant stable : fournisseur + identifiant chez lui, par exemple
       // `discord:1234`. L'email ne sert pas de clé : il peut changer, et
