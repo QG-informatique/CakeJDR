@@ -1,6 +1,6 @@
 export const runtime = 'nodejs'
 
-import { NextRequest } from 'next/server'
+import { NextRequest, after } from 'next/server'
 import { desc, inArray } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { bugReports } from '@/lib/db/schema'
@@ -8,6 +8,7 @@ import { currentUserId, getUserById } from '@/lib/db/users'
 import { isAdminRequest } from '@/lib/adminAuth'
 import { clientIp, rateLimit } from '@/lib/rateLimit'
 import { fail, ok } from '@/lib/api-response'
+import { notifyBugOnDiscord } from '@/lib/bugNotify'
 
 /**
  * Bugs signalés depuis le bouton en bas de chaque page.
@@ -15,7 +16,9 @@ import { fail, ok } from '@/lib/api-response'
  * POST est ouvert à tous, connecté ou non : c'est le but du bouton. Freins
  * contre les robots : un champ piège invisible, des longueurs maximales et
  * cinq envois par heure et par adresse. L'adresse IP sert au frein, elle
- * n'est pas enregistrée. GET et DELETE sont réservés à l'admin.
+ * n'est pas enregistrée. GET et DELETE sont réservés à l'admin. Chaque
+ * nouveau message est aussi signalé sur Discord si le webhook est réglé
+ * (`lib/bugNotify.ts`).
  */
 
 const MESSAGE_MIN = 5
@@ -50,14 +53,19 @@ export async function POST(req: NextRequest) {
     // Signaler un bug doit marcher même si la connexion elle-même est en panne.
   }
 
-  await db.insert(bugReports).values({
-    id: crypto.randomUUID(),
+  const report = {
     message: raw,
     contact: text(body.contact, CONTACT_MAX),
     pseudo,
     page: text(body.page, SHORT_MAX),
+  }
+  await db.insert(bugReports).values({
+    id: crypto.randomUUID(),
+    ...report,
     userAgent: (req.headers.get('user-agent') ?? '').slice(0, SHORT_MAX),
   })
+  // Après la réponse : le visiteur n'attend pas Discord.
+  after(() => notifyBugOnDiscord(report))
   return ok()
 }
 

@@ -208,6 +208,7 @@ for the first setup.
 | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google Cloud → *APIs & Services* → *Credentials* → OAuth client ID |
 | `AUTH_DISCORD_ID`, `AUTH_DISCORD_SECRET` | Discord Developer Portal → application → *OAuth2* |
 | `CRON_SECRET` | any long random string; Vercel sends it to the nightly jobs |
+| `DISCORD_BUG_WEBHOOK_URL` | optional: Discord → channel settings → *Integrations* → *Webhooks*; posts each bug report in that channel |
 | `NEXT_PUBLIC_DEBUG` | optional: `1` shows debug logs |
 
 One sign-in method is enough: Google **or** Discord.

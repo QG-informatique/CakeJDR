@@ -208,6 +208,7 @@ pour la première mise en place.
 | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google Cloud → *API et services* → *Identifiants* → ID client OAuth |
 | `AUTH_DISCORD_ID`, `AUTH_DISCORD_SECRET` | Discord Developer Portal → application → *OAuth2* |
 | `CRON_SECRET` | n'importe quelle longue chaîne au hasard ; Vercel l'envoie aux tâches de nuit |
+| `DISCORD_BUG_WEBHOOK_URL` | facultatif : Discord → paramètres du salon → *Intégrations* → *Webhooks* ; chaque bug signalé est posté dans ce salon |
 | `NEXT_PUBLIC_DEBUG` | facultatif : `1` affiche les journaux de débogage |
 
 Une seule méthode de connexion suffit : Google **ou** Discord.

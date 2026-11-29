@@ -1,5 +1,11 @@
 # Journal
 
+## 2026-11-29 — Prévenir sur Discord à chaque bug signalé
+- Chaque nouveau signalement est posté sur un salon Discord par webhook (`lib/bugNotify.ts`), appelé après la réponse avec `after()` (`app/api/bug-reports/route.ts`)
+- Webhook plutôt que bot ou e-mail : gratuit, sans compte en plus ; mentions désactivées pour qu'un « @everyone » dans le message ne fasse pas sonner le serveur
+- Variable facultative `DISCORD_BUG_WEBHOOK_URL` (`.env.example`, tableaux des deux README) ; sans elle, rien ne change. Page confidentialité complétée
+Reste ouvert : Quentin doit créer le webhook et coller l'adresse dans Vercel
+
 ## 2026-11-29 — Bouton « Signaler un bug » sans connexion
 - Lien 🐞 « Signaler un bug » à côté de « Crédits » (`components/ui/BugReportButton.tsx`) : message + contact facultatif, envoyé sans compte
 - Messages gardés en base (table `bug_reports`, créée par `scripts/create-bug-reports-table.mjs`) et lus dans `/admin` (`components/admin/BugReportsPanel.tsx`) ; « Traité » les supprime

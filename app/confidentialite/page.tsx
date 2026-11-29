@@ -30,8 +30,9 @@ export default function ConfidentialitePage() {
         <li>
           Les bugs signalés avec le bouton « Signaler un bug » : ton message, le contact que tu
           choisis de laisser, ton pseudo si tu es connecté, l&apos;adresse de la page et le type
-          de navigateur. Ton adresse IP n&apos;est pas conservée. Le message est supprimé une fois
-          le problème traité.
+          de navigateur. Ton adresse IP n&apos;est pas conservée. Une copie (sans le navigateur)
+          part sur le Discord privé de l&apos;éditeur pour qu&apos;il soit prévenu. Le message est
+          supprimé une fois le problème traité.
         </li>
       </ul>
       <p>
@@ -53,7 +54,7 @@ export default function ConfidentialitePage() {
         <li>Neon : base de données, hébergée à Francfort (Allemagne).</li>
         <li>Liveblocks : synchronisation en temps réel des tables.</li>
         <li>Cloudinary : stockage des images ajoutées aux tables.</li>
-        <li>Google et Discord : connexion à ton compte.</li>
+        <li>Google et Discord : connexion à ton compte. Discord sert aussi à prévenir l&apos;éditeur d&apos;un bug signalé.</li>
       </ul>
       <p>
         Certains sont établis aux États-Unis ; ces transferts sont encadrés par les clauses
