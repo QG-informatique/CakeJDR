@@ -37,6 +37,7 @@ et un MJ automatique quand personne ne veut faire le MJ.
 - [Fonctionnalités](#fonctionnalités)
 - [Aperçu](#aperçu)
 - [Démarrage rapide](#démarrage-rapide)
+- [Héberger sa propre version](#héberger-sa-propre-version)
 - [Architecture](#architecture)
 - [Commandes](#commandes)
 - [Organisation du code](#organisation-du-code)
@@ -94,7 +95,8 @@ la table.
 - **Enquête d100** (BRP, ORC)
 - Ou un système créé dans l'atelier
 - Fiches qui suivent le système : caractéristiques, ressources, attaques, sac, XP, niveaux
-- Fiches gardées sur le compte et réutilisables d'une table à l'autre
+- Fiches gardées sur le compte et réutilisables d'une table à l'autre, avec import et export
+- Le MJ valide les fiches que les joueurs gardent après une partie
 
 </td>
 <td width="50%" valign="top">
@@ -180,7 +182,80 @@ Il s'ouvre sur <http://localhost:3000>.
 
 > [!TIP]
 > En développement, le bouton **Connexion locale (admin)** permet d'entrer sans
-> passer par Google ni Discord.
+> passer par Google ni Discord. Il se connecte au premier compte administrateur
+> de la base : sur une base neuve, il faut donc d'abord en créer un (voir
+> [étape 3](#3-devenir-administrateur) ci-dessous).
+
+## Héberger sa propre version
+
+Tout tient dans les offres gratuites des services ci-dessous. Compter une heure
+pour la première mise en place.
+
+### 1. Les clés à récupérer
+
+| Variable | Où la trouver |
+| --- | --- |
+| `DATABASE_URL` | Neon → projet → *Connection string* |
+| `LIVEBLOCKS_SECRET_KEY` | Liveblocks → projet → *API keys* → clé secrète (`sk_…`) |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_URL` | Cloudinary → *Dashboard* |
+| `CLOUDINARY_UPLOAD_PRESET` | Cloudinary → *Settings* → *Upload* → créer un preset **non signé** |
+| `AUTH_SECRET` | à générer : `npx auth secret` |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google Cloud → *API et services* → *Identifiants* → ID client OAuth |
+| `AUTH_DISCORD_ID`, `AUTH_DISCORD_SECRET` | Discord Developer Portal → application → *OAuth2* |
+| `CRON_SECRET` | n'importe quelle longue chaîne au hasard ; Vercel l'envoie aux tâches de nuit |
+| `NEXT_PUBLIC_DEBUG` | facultatif : `1` affiche les journaux de débogage |
+
+Une seule méthode de connexion suffit : Google **ou** Discord.
+
+### 2. Les adresses de retour de la connexion
+
+Dans Google Cloud et dans Discord, déclarer comme adresse de redirection :
+
+```text
+https://votre-domaine/api/auth/callback/google
+https://votre-domaine/api/auth/callback/discord
+```
+
+Ajouter aussi `http://localhost:3000/api/auth/callback/…` pour travailler en local.
+
+### 3. Devenir administrateur
+
+Se connecter une première fois sur le site, puis, dans l'éditeur SQL de Neon :
+
+```sql
+UPDATE users SET is_admin = true WHERE pseudo = 'VotrePseudo';
+```
+
+L'administrateur accède à la page `/admin`, qui liste et gère toutes les salles.
+
+### 4. Mettre en ligne sur Vercel
+
+1. Importer le dépôt (ou sa copie) dans [Vercel](https://vercel.com/new).
+2. Renseigner les variables de l'étape 1 dans *Settings* → *Environment Variables*.
+3. Déployer. Les deux tâches de nuit de `vercel.json` sont créées toutes seules.
+4. Facultatif : brancher son propre nom de domaine dans *Settings* → *Domains*,
+   puis mettre à jour les adresses de retour de l'étape 2.
+
+### 5. Préparer la démo (facultatif)
+
+La démo en invité part d'une salle de référence, recopiée pour chaque visiteur.
+
+1. Créer une salle normale et la préparer : plateau, images, fiche d'exemple.
+2. La marquer comme démo, dans l'éditeur SQL de Neon :
+
+   ```sql
+   UPDATE rooms SET is_demo = true WHERE id = 'identifiant-de-la-salle';
+   ```
+
+3. Figer son état comme référence (à relancer après chaque modification) :
+
+   ```bash
+   DEMO_ROOM_ID=identifiant-de-la-salle node --env-file=.env.local scripts/capture-demo-snapshot.mjs
+   ```
+
+L'identifiant de la salle est la fin de son adresse : `/room/<identifiant>`.
+Les scripts `install-demo-cake.mjs` et `seed-demo-character.mjs` installent la
+démo « Cake » d'origine (images, pions, fiche) dans cette salle.
 
 ## Architecture
 

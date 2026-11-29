@@ -1,5 +1,10 @@
 # Journal
 
+## 2026-11-29 — Dépôt GitHub : bon lien, guide pour héberger sa version
+- Encadré « About » du dépôt : lien vers cakejdr.qg-informatique.fr et description en français (`gh repo edit`)
+- `README.md` : section « Héberger sa propre version » (clés à récupérer, adresses de retour OAuth, premier administrateur, Vercel, démo de référence) ; import/export et validation des fiches ajoutés aux fonctionnalités
+Reste ouvert : pas de fichier LICENSE, donc personne n'a légalement le droit de réutiliser le code
+
 ## 2026-11-29 — README refait façon grand dépôt GitHub
 - `README.md` réécrit : logo, badges, capture de la table, sommaire, fonctionnalités en grille, démarrage rapide, schéma d'architecture (Mermaid), contribuer, licences
 - Infos remises à jour : MJ automatique sur tous les systèmes, démo de 30 min en trois chapitres, atelier complet, code d'invitation dans le panneau du MJ
