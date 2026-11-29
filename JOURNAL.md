@@ -1,5 +1,11 @@
 # Journal
 
+## 2026-11-29 — Connexion Discord réparée
+- Discord renvoie maintenant son identité (`iss`) au retour de connexion ; Auth.js attendait « authjs.dev » et refusait tout (« unexpected iss » dans les journaux Vercel)
+- Correctif : `Discord({ issuer: 'https://discord.com' })` dans `auth.ts`, valeur prise dans la configuration publique de Discord
+- Seul compte admin aujourd'hui : CakeSama (Discord) ; les comptes Google de Quentin ne le sont pas
+Reste ouvert : vérifier une vraie connexion Discord une fois en ligne
+
 ## 2026-11-29 — Prévenir sur Discord à chaque bug signalé
 - Chaque nouveau signalement est posté sur un salon Discord par webhook (`lib/bugNotify.ts`), appelé après la réponse avec `after()` (`app/api/bug-reports/route.ts`)
 - Webhook plutôt que bot ou e-mail : gratuit, sans compte en plus ; mentions désactivées pour qu'un « @everyone » dans le message ne fasse pas sonner le serveur

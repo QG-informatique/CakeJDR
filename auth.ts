@@ -46,7 +46,10 @@ export const { handlers, auth } = NextAuth({
   // Là, il revient sur /connexion avec un message clair.
   providers: [
     ...(process.env.AUTH_GOOGLE_ID ? [Google] : []),
-    ...(process.env.AUTH_DISCORD_ID ? [Discord] : []),
+    // Discord renvoie désormais son identité (`iss`) au retour de connexion.
+    // Sans `issuer`, Auth.js attend « authjs.dev » et refuse la connexion
+    // (« unexpected iss »), vu le 29/11/2026.
+    ...(process.env.AUTH_DISCORD_ID ? [Discord({ issuer: 'https://discord.com' })] : []),
     ...(DEV_LOGIN ? [devLogin] : []),
   ],
   // 30 jours, prolongés à chaque visite (au plus une fois par jour) : un
