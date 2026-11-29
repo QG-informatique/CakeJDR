@@ -1,3 +1,5 @@
+import BugReportButton from '@/components/ui/BugReportButton'
+
 /**
  * Crédit QG Informatique.
  *
@@ -36,6 +38,8 @@ export default function CreditQG() {
       <a href="/credits" className="pointer-events-auto text-inherit no-underline hover:underline">
         Crédits
       </a>
+      <span aria-hidden="true"> · </span>
+      <BugReportButton />
     </p>
   )
 }

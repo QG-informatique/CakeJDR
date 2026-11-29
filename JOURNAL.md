@@ -1,5 +1,12 @@
 # Journal
 
+## 2026-11-29 — Bouton « Signaler un bug » sans connexion
+- Lien 🐞 « Signaler un bug » à côté de « Crédits » (`components/ui/BugReportButton.tsx`) : message + contact facultatif, envoyé sans compte
+- Messages gardés en base (table `bug_reports`, créée par `scripts/create-bug-reports-table.mjs`) et lus dans `/admin` (`components/admin/BugReportsPanel.tsx`) ; « Traité » les supprime
+- Freins anti-robots : champ piège, longueurs maximales, 5 envois par heure et par adresse ; IP non gardée (`app/api/bug-reports/route.ts`) ; page Confidentialité mise à jour
+- Décision : base + page admin plutôt qu'un email, pour rester sans service en plus ni clé secrète
+Reste ouvert : pas de notification à l'arrivée d'un message, il faut passer sur `/admin`
+
 ## 2026-11-29 — README en anglais et en français, licence MIT
 - `README.md` passe en anglais, la version française devient `README.fr.md` ; un lien en haut de chacun pour changer de langue
 - `LICENSE` (MIT) ajouté, `"license": "MIT"` dans `package.json` : le code est réutilisable par tous ; les règles, images, musiques et sons gardent leur propre licence libre (dit dans les deux README)

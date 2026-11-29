@@ -130,6 +130,7 @@ sheets in a spreadsheet, a shared map, a playlist. CakeJDR puts all of that
 - Four themes: **Ardoise**, **Classique**, **Nocturne** and **Papier & Sauge** (light)
 - In English and French
 - Guest demo: each visitor gets their own game, erased after a week without a visit
+- A "Report a bug" link at the bottom of every page, no account needed
 
 </td>
 </tr>

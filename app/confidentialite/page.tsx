@@ -7,7 +7,7 @@ const CONTACT = 'qg.informatique.pro@gmail.com'
 
 export default function ConfidentialitePage() {
   return (
-    <LegalPage title="Politique de confidentialité" updated="4 octobre 2026">
+    <LegalPage title="Politique de confidentialité" updated="29 novembre 2026">
       <p>
         CakeJDR est une table de jeu de rôle en ligne, gratuite, éditée par QG Informatique
         (Quentin Gaillard). Cette page explique quelles données le site garde, pourquoi, et
@@ -26,6 +26,12 @@ export default function ConfidentialitePage() {
         <li>
           Ce qui est partagé dans une table : messages, lancers de dés, dessins, images et notes.
           Les autres membres de la table le voient.
+        </li>
+        <li>
+          Les bugs signalés avec le bouton « Signaler un bug » : ton message, le contact que tu
+          choisis de laisser, ton pseudo si tu es connecté, l&apos;adresse de la page et le type
+          de navigateur. Ton adresse IP n&apos;est pas conservée. Le message est supprimé une fois
+          le problème traité.
         </li>
       </ul>
       <p>

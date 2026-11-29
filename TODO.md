@@ -10,6 +10,7 @@
 - [x] Tables inactives : supprimées après 6 mois sans visite, MJ prévenu dans le menu à 5 mois, salle de démo exclue
 - [ ] Décider avec Quentin s'il faut retirer le crédit QG Informatique (`components/ui/CreditQG.tsx`) : depuis le rangement du 18/11/2026, la règle des sites dit « pas de crédit sur les sites perso »
 - [x] (2026-11-29, MIT) Choisir une licence pour le code (MIT par exemple) et ajouter le fichier `LICENSE` : sans lui, personne n'a le droit de refaire sa version du site comme le promet le README
+- [ ] Décider avec Quentin s'il veut être prévenu à chaque bug signalé (webhook Discord gratuit, par exemple) : aujourd'hui il faut aller voir `/admin`
 
 ## Phase 1 — identité (Clerk + Neon)
 - [x] Créer la base Neon et reporter `DATABASE_URL` dans `.env.local`

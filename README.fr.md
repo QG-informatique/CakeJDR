@@ -130,6 +130,7 @@ la table.
 - Quatre thèmes : **Ardoise**, **Classique**, **Nocturne** et **Papier & Sauge** (clair)
 - En français et en anglais
 - Démo en invité : chaque visiteur a sa propre partie, effacée après une semaine sans visite
+- Lien « Signaler un bug » en bas de chaque page, sans compte
 
 </td>
 </tr>

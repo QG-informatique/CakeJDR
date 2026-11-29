@@ -150,3 +150,21 @@ export const creations = pgTable(
   },
   (t) => [index('creations_owner_kind_idx').on(t.ownerId, t.kind)],
 )
+
+/**
+ * Bugs signalés depuis le bouton en bas de chaque page, sans connexion
+ * nécessaire. Lus et supprimés depuis `/admin`. Pas d'adresse IP gardée.
+ * Table créée par `scripts/create-bug-reports-table.mjs`.
+ */
+export const bugReports = pgTable('bug_reports', {
+  id: text('id').primaryKey(),
+  message: text('message').notNull(),
+  /** Email ou pseudo Discord laissé pour une réponse, facultatif. */
+  contact: text('contact').notNull().default(''),
+  /** Pseudo du compte si la personne était connectée. */
+  pseudo: text('pseudo').notNull().default(''),
+  /** Adresse de la page d'où le bug a été signalé. */
+  page: text('page').notNull().default(''),
+  userAgent: text('user_agent').notNull().default(''),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+})

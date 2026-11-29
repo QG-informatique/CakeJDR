@@ -37,3 +37,28 @@ export async function adminRenameRoom(id: string, name: string) {
   })
   return requireOk<ApiSuccess<{ id: string; name: string }>>(res)
 }
+
+export type BugReport = {
+  id: string
+  message: string
+  contact: string
+  pseudo: string
+  page: string
+  userAgent: string
+  createdAt: string
+}
+
+/** Bugs signalés par le bouton du pied de page, les plus récents d'abord. */
+export async function fetchBugReports() {
+  const res = await fetch('/api/bug-reports', { cache: 'no-store' })
+  return requireOk<ApiSuccess<{ reports: BugReport[] }>>(res)
+}
+
+export async function deleteBugReports(ids: string[]) {
+  const res = await fetch('/api/bug-reports', {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ids }),
+  })
+  return requireOk<ApiSuccess<{ deleted: number }>>(res)
+}
