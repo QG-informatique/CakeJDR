@@ -1,5 +1,11 @@
 # Journal
 
+## 2026-11-29 — README en anglais et en français, licence MIT
+- `README.md` passe en anglais, la version française devient `README.fr.md` ; un lien en haut de chacun pour changer de langue
+- `LICENSE` (MIT) ajouté, `"license": "MIT"` dans `package.json` : le code est réutilisable par tous ; les règles, images, musiques et sons gardent leur propre licence libre (dit dans les deux README)
+- Description du dépôt GitHub passée en anglais, pour aller avec le README
+- Décision : anglais en premier car la plupart des visiteurs de GitHub le lisent ; chaque changement du README se fait désormais dans les deux fichiers
+
 ## 2026-11-29 — Dépôt GitHub : bon lien, guide pour héberger sa version
 - Encadré « About » du dépôt : lien vers cakejdr.qg-informatique.fr et description en français (`gh repo edit`)
 - `README.md` : section « Héberger sa propre version » (clés à récupérer, adresses de retour OAuth, premier administrateur, Vercel, démo de référence) ; import/export et validation des fiches ajoutés aux fonctionnalités

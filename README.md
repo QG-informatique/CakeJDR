@@ -1,153 +1,157 @@
 <div align="center">
 
-<img src="docs/images/logo.png" alt="Logo CakeJDR" width="120" />
+🇬🇧 **English** · [🇫🇷 Français](README.fr.md)
+
+<img src="docs/images/logo.png" alt="CakeJDR logo" width="120" />
 
 # CakeJDR
 
-**La table de jeu de rôle en ligne, gratuite, qui tourne dans le navigateur.**
+**A free online tabletop role-playing table that runs in the browser.**
 
-Plateau partagé, dés 3D, fiches de personnage, musique synchronisée,
-et un MJ automatique quand personne ne veut faire le MJ.
+Shared board, 3D dice, character sheets, synced music,
+and an automatic game master for when nobody wants to run the game.
 
-[**Jouer en ligne**](https://cakejdr.qg-informatique.fr) ·
-[Essayer la démo](https://cakejdr.qg-informatique.fr) ·
-[Signaler un problème](https://github.com/QG-informatique/CakeJDR/issues)
+[**Play online**](https://cakejdr.qg-informatique.fr) ·
+[Try the demo](https://cakejdr.qg-informatique.fr) ·
+[Report a problem](https://github.com/QG-informatique/CakeJDR/issues)
 
 ![Version](https://img.shields.io/badge/version-1.0-e07a5f?style=flat-square)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Liveblocks](https://img.shields.io/badge/temps_r%C3%A9el-Liveblocks-ff4f4f?style=flat-square)
-![Neon](https://img.shields.io/badge/base-Neon_PostgreSQL-00e599?style=flat-square&logo=postgresql&logoColor=white)
-![Vercel](https://img.shields.io/badge/h%C3%A9berg%C3%A9_sur-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-![100 % gratuit](https://img.shields.io/badge/100%20%25-gratuit_et_libre_de_droits-2a9d8f?style=flat-square)
+![Liveblocks](https://img.shields.io/badge/realtime-Liveblocks-ff4f4f?style=flat-square)
+![Neon](https://img.shields.io/badge/database-Neon_PostgreSQL-00e599?style=flat-square&logo=postgresql&logoColor=white)
+![Vercel](https://img.shields.io/badge/hosted_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![100% free](https://img.shields.io/badge/100%25-free_and_royalty--free-2a9d8f?style=flat-square)
+[![MIT License](https://img.shields.io/badge/license-MIT-3da639?style=flat-square)](LICENSE)
 
 <br />
 
-<img src="docs/images/table.webp" alt="Une table de CakeJDR : fiche de personnage à gauche, plateau partagé au centre, choix du héros du MJ automatique à droite" width="100%" />
+<img src="docs/images/table.webp" alt="A CakeJDR table: character sheet on the left, shared board in the middle, the automatic game master's hero choice on the right" width="100%" />
+
+<sub>The interface is available in English and French; screenshots show the French version.</sub>
 
 </div>
 
 ---
 
-## Sommaire
+## Contents
 
-- [Pourquoi CakeJDR](#pourquoi-cakejdr)
-- [Fonctionnalités](#fonctionnalités)
-- [Aperçu](#aperçu)
-- [Démarrage rapide](#démarrage-rapide)
-- [Héberger sa propre version](#héberger-sa-propre-version)
+- [Why CakeJDR](#why-cakejdr)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Quick start](#quick-start)
+- [Host your own version](#host-your-own-version)
 - [Architecture](#architecture)
-- [Commandes](#commandes)
-- [Organisation du code](#organisation-du-code)
-- [Contribuer](#contribuer)
-- [Ressources et licences](#ressources-et-licences)
+- [Commands](#commands)
+- [Code layout](#code-layout)
+- [Contributing](#contributing)
+- [Assets and licenses](#assets-and-licenses)
 
-## Pourquoi CakeJDR
+## Why CakeJDR
 
-Jouer à distance demande souvent cinq outils à la fois : un salon vocal, un
-site de dés, des fiches dans un tableur, une carte partagée, une playlist.
-CakeJDR met tout cela **sur une seule page**, synchronisée en direct pour toute
-la table.
+Playing remotely often takes five tools at once: a voice channel, a dice site,
+sheets in a spreadsheet, a shared map, a playlist. CakeJDR puts all of that
+**on a single page**, synced live for the whole table.
 
-- **Gratuit, sans publicité.** Le projet n'utilise que des offres gratuites et
-  des ressources libres de droits.
-- **Rien à installer.** Un navigateur suffit, sur ordinateur comme sur téléphone.
-- **Pas de mot de passe.** Connexion avec Google ou Discord, ou visite en invité.
-- **Reproductible.** N'importe qui doit pouvoir remonter le site à partir de ce dépôt.
+- **Free, no ads.** The project only uses free plans and royalty-free assets.
+- **Nothing to install.** A browser is enough, on desktop or phone.
+- **No password.** Sign in with Google or Discord, or visit as a guest.
+- **Open and reproducible.** The code is under the MIT license: anyone can
+  rebuild the site from this repository, change it and host their own version.
 
-## Fonctionnalités
+## Features
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🎲 À la table
-- Plateau partagé : dessin, images, pions, image de scène montrée en grand à tous
-- Bibliothèque d'images libres : cartes, monstres, PNJ
-- Dés 3D avec une vraie physique, statistiques de chance de chaque joueur
-- Jets demandés par le MJ, modificateurs calculés depuis la fiche, jets signés côté serveur
-- Chat, récit de la partie, journal des joueurs, carnet du MJ
-- Résumé de partie écrit à plusieurs en même temps
-- Musique synchronisée, sons d'interface et de combat, volume réglable par salle
+### 🎲 At the table
+- Shared board: drawing, images, tokens, a scene image shown full size to everyone
+- Library of free images: maps, monsters, NPCs
+- 3D dice with real physics, luck statistics for each player
+- Rolls requested by the GM, modifiers taken from the sheet, rolls signed on the server
+- Chat, story log, players' journal, GM notebook
+- Session summary written together in real time
+- Synced music, interface and combat sounds, volume set per room
 
 </td>
 <td width="50%" valign="top">
 
-### 🤖 MJ automatique
-- Aventures toutes prêtes, jouables sans MJ humain :
-  - **La fournée maudite** : trois chapitres, environ 30 minutes
-  - **La Flamme sous la montagne** : campagne en trois actes et un final
-- Scènes, votes du groupe, épreuves, combats au tour par tour, butin, montée de niveau
-- Durée estimée affichée avant de commencer
-- Héros tout prêts ou création guidée, dans les règles du système de la table
-- Salon d'attente : la partie démarre quand tout le monde est prêt
+### 🤖 Automatic game master
+- Ready-made adventures, playable without a human GM:
+  - **The Cursed Batch**: three chapters, about 30 minutes
+  - **The Flame Beneath the Mountain**: a campaign in three acts and a finale
+- Scenes, group votes, challenges, turn-based combat, loot, levelling up
+- Estimated length shown before starting
+- Ready-made heroes or guided creation, following the table's game system
+- Waiting room: the game starts when everyone is ready
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 📜 Systèmes de jeu et fiches
-- **Narratif CakeJDR**
+### 📜 Game systems and sheets
+- **Narratif CakeJDR**: the house system, simple and story-driven
 - **Fantasy 5E** (SRD 5.2, CC-BY-4.0)
-- **Enquête d100** (BRP, ORC)
-- Ou un système créé dans l'atelier
-- Fiches qui suivent le système : caractéristiques, ressources, attaques, sac, XP, niveaux
-- Fiches gardées sur le compte et réutilisables d'une table à l'autre, avec import et export
-- Le MJ valide les fiches que les joueurs gardent après une partie
+- **Enquête d100**: investigation and horror (BRP, ORC)
+- Or a system built in the workshop
+- Sheets that follow the system: abilities, resources, attacks, bag, XP, levels
+- Sheets saved on the account and reusable from one table to the next, with import and export
+- The GM approves the sheets players keep after a game
 
 </td>
 <td width="50%" valign="top">
 
-### 🛠️ Atelier du MJ (`/atelier`)
-- **Systèmes** : plusieurs dés, réserves, dés qui explosent, dé joker, avantage,
-  paliers de réussite, compétences, états
-- **Campagnes** : scènes, combats, épreuves, tirages au hasard, conditions
-  « seulement si / sauf si », pions, butin, dégâts et soins
-- Créations réutilisables d'une table à l'autre, ou partagées par un lien
+### 🛠️ GM workshop (`/atelier`)
+- **Systems**: several dice, dice pools, exploding dice, wild die, advantage,
+  success tiers, skills, conditions
+- **Campaigns**: scenes, combats, challenges, random tables, "only if / unless"
+  conditions, tokens, loot, damage and healing
+- Creations reusable from one table to the next, or shared with a link
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 👥 Tables et comptes
-- Création d'une table en quelques clics ; son créateur en est le MJ
-- Invitation par code, à copier depuis la liste des salles ou le panneau du MJ
-- Pas d'annuaire public : sans le code, une table reste invisible
-- Tables abandonnées supprimées après six mois, MJ prévenu un mois avant
+### 👥 Tables and accounts
+- Create a table in a few clicks; its creator is the GM
+- Invite by code, copied from the room list or the GM panel
+- No public directory: without the code, a table stays invisible
+- Abandoned tables deleted after six months, with a warning to the GM one month before
 
 </td>
 <td width="50%" valign="top">
 
 ### 🎨 Interface
-- Quatre thèmes : **Ardoise**, **Classique**, **Nocturne** et **Papier & Sauge** (clair)
-- En français et en anglais
-- Démo en invité : chaque visiteur a sa propre partie, effacée après une semaine sans visite
+- Four themes: **Ardoise**, **Classique**, **Nocturne** and **Papier & Sauge** (light)
+- In English and French
+- Guest demo: each visitor gets their own game, erased after a week without a visit
 
 </td>
 </tr>
 </table>
 
-## Aperçu
+## Screenshots
 
 <div align="center">
-<img src="docs/images/accueil.webp" alt="Page d'accueil de CakeJDR avec le dé 3D" width="68%" />
+<img src="docs/images/accueil.webp" alt="CakeJDR home page with the 3D die" width="68%" />
 &nbsp;
-<img src="docs/images/accueil-mobile.webp" alt="Page d'accueil de CakeJDR sur téléphone" width="22%" />
+<img src="docs/images/accueil-mobile.webp" alt="CakeJDR home page on a phone" width="22%" />
 </div>
 
-## Démarrage rapide
+## Quick start
 
-### Prérequis
+### Requirements
 
-- [Node.js](https://nodejs.org) 20 ou plus récent
-- Un compte gratuit sur [Neon](https://neon.tech), [Liveblocks](https://liveblocks.io)
-  et [Cloudinary](https://cloudinary.com)
-- Une application OAuth [Google](https://console.cloud.google.com) et/ou
-  [Discord](https://discord.com/developers/applications) pour la connexion
+- [Node.js](https://nodejs.org) 20 or newer
+- A free account on [Neon](https://neon.tech), [Liveblocks](https://liveblocks.io)
+  and [Cloudinary](https://cloudinary.com)
+- A [Google](https://console.cloud.google.com) and/or
+  [Discord](https://discord.com/developers/applications) OAuth app for sign-in
 
 ### Installation
 
@@ -157,218 +161,223 @@ cd CakeJDR
 npm install
 ```
 
-Copier `.env.example` en `.env.local`, puis remplir les valeurs. Chaque variable
-y est expliquée : Cloudinary, `LIVEBLOCKS_SECRET_KEY`, `DATABASE_URL`,
-`CRON_SECRET`, `AUTH_SECRET`, et les identifiants Google et Discord.
+Copy `.env.example` to `.env.local`, then fill in the values. Each variable is
+explained there: Cloudinary, `LIVEBLOCKS_SECRET_KEY`, `DATABASE_URL`,
+`CRON_SECRET`, `AUTH_SECRET`, and the Google and Discord credentials.
 
-Sur une base Neon **neuve**, créer les tables à partir de `lib/db/schema.ts` :
+On a **new** Neon database, create the tables from `lib/db/schema.ts`:
 
 ```bash
 npm run db:push
 ```
 
 > [!WARNING]
-> `db:push` peut modifier ou effacer des tables existantes. Sur une base qui
-> contient déjà des données, utiliser plutôt les scripts de migration de
-> `scripts/` (par exemple `create-creations-table.mjs`), qui n'effacent rien.
+> `db:push` can change or drop existing tables. On a database that already
+> holds data, use the migration scripts in `scripts/` instead (for example
+> `create-creations-table.mjs`), which never delete anything.
 
-Lancer le site :
+Start the site:
 
 ```bash
 npm run dev
 ```
 
-Il s'ouvre sur <http://localhost:3000>.
+It opens on <http://localhost:3000>.
 
 > [!TIP]
-> En développement, le bouton **Connexion locale (admin)** permet d'entrer sans
-> passer par Google ni Discord. Il se connecte au premier compte administrateur
-> de la base : sur une base neuve, il faut donc d'abord en créer un (voir
-> [étape 3](#3-devenir-administrateur) ci-dessous).
+> In development, the **Connexion locale (admin)** button lets you in without
+> Google or Discord. It signs in as the first admin account in the database:
+> on a new database, create one first (see [step 3](#3-become-an-administrator)
+> below).
 
-## Héberger sa propre version
+## Host your own version
 
-Tout tient dans les offres gratuites des services ci-dessous. Compter une heure
-pour la première mise en place.
+Everything fits in the free plans of the services below. Allow about an hour
+for the first setup.
 
-### 1. Les clés à récupérer
+### 1. The keys to collect
 
-| Variable | Où la trouver |
+| Variable | Where to find it |
 | --- | --- |
-| `DATABASE_URL` | Neon → projet → *Connection string* |
-| `LIVEBLOCKS_SECRET_KEY` | Liveblocks → projet → *API keys* → clé secrète (`sk_…`) |
+| `DATABASE_URL` | Neon → project → *Connection string* |
+| `LIVEBLOCKS_SECRET_KEY` | Liveblocks → project → *API keys* → secret key (`sk_…`) |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_URL` | Cloudinary → *Dashboard* |
-| `CLOUDINARY_UPLOAD_PRESET` | Cloudinary → *Settings* → *Upload* → créer un preset **non signé** |
-| `AUTH_SECRET` | à générer : `npx auth secret` |
-| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google Cloud → *API et services* → *Identifiants* → ID client OAuth |
+| `CLOUDINARY_UPLOAD_PRESET` | Cloudinary → *Settings* → *Upload* → create an **unsigned** preset |
+| `AUTH_SECRET` | generate it: `npx auth secret` |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Google Cloud → *APIs & Services* → *Credentials* → OAuth client ID |
 | `AUTH_DISCORD_ID`, `AUTH_DISCORD_SECRET` | Discord Developer Portal → application → *OAuth2* |
-| `CRON_SECRET` | n'importe quelle longue chaîne au hasard ; Vercel l'envoie aux tâches de nuit |
-| `NEXT_PUBLIC_DEBUG` | facultatif : `1` affiche les journaux de débogage |
+| `CRON_SECRET` | any long random string; Vercel sends it to the nightly jobs |
+| `NEXT_PUBLIC_DEBUG` | optional: `1` shows debug logs |
 
-Une seule méthode de connexion suffit : Google **ou** Discord.
+One sign-in method is enough: Google **or** Discord.
 
-### 2. Les adresses de retour de la connexion
+### 2. Sign-in redirect URLs
 
-Dans Google Cloud et dans Discord, déclarer comme adresse de redirection :
+In Google Cloud and in Discord, add these redirect URLs:
 
 ```text
-https://votre-domaine/api/auth/callback/google
-https://votre-domaine/api/auth/callback/discord
+https://your-domain/api/auth/callback/google
+https://your-domain/api/auth/callback/discord
 ```
 
-Ajouter aussi `http://localhost:3000/api/auth/callback/…` pour travailler en local.
+Also add `http://localhost:3000/api/auth/callback/…` to work locally.
 
-### 3. Devenir administrateur
+### 3. Become an administrator
 
-Se connecter une première fois sur le site, puis, dans l'éditeur SQL de Neon :
+Sign in once on the site, then run this in Neon's SQL editor:
 
 ```sql
-UPDATE users SET is_admin = true WHERE pseudo = 'VotrePseudo';
+UPDATE users SET is_admin = true WHERE pseudo = 'YourNickname';
 ```
 
-L'administrateur accède à la page `/admin`, qui liste et gère toutes les salles.
+The administrator can open the `/admin` page, which lists and manages every room.
 
-### 4. Mettre en ligne sur Vercel
+### 4. Deploy on Vercel
 
-1. Importer le dépôt (ou sa copie) dans [Vercel](https://vercel.com/new).
-2. Renseigner les variables de l'étape 1 dans *Settings* → *Environment Variables*.
-3. Déployer. Les deux tâches de nuit de `vercel.json` sont créées toutes seules.
-4. Facultatif : brancher son propre nom de domaine dans *Settings* → *Domains*,
-   puis mettre à jour les adresses de retour de l'étape 2.
+1. Import the repository (or your fork) into [Vercel](https://vercel.com/new).
+2. Add the variables from step 1 in *Settings* → *Environment Variables*.
+3. Deploy. The two nightly jobs from `vercel.json` are created automatically.
+4. Optional: connect your own domain in *Settings* → *Domains*, then update the
+   redirect URLs from step 2.
 
-### 5. Préparer la démo (facultatif)
+### 5. Set up the demo (optional)
 
-La démo en invité part d'une salle de référence, recopiée pour chaque visiteur.
+The guest demo starts from a reference room, copied for each visitor.
 
-1. Créer une salle normale et la préparer : plateau, images, fiche d'exemple.
-2. La marquer comme démo, dans l'éditeur SQL de Neon :
+1. Create a normal room and prepare it: board, images, a sample sheet.
+2. Mark it as the demo, in Neon's SQL editor:
 
    ```sql
-   UPDATE rooms SET is_demo = true WHERE id = 'identifiant-de-la-salle';
+   UPDATE rooms SET is_demo = true WHERE id = 'room-id';
    ```
 
-3. Figer son état comme référence (à relancer après chaque modification) :
+3. Freeze its state as the reference (run it again after each change):
 
    ```bash
-   DEMO_ROOM_ID=identifiant-de-la-salle node --env-file=.env.local scripts/capture-demo-snapshot.mjs
+   DEMO_ROOM_ID=room-id node --env-file=.env.local scripts/capture-demo-snapshot.mjs
    ```
 
-L'identifiant de la salle est la fin de son adresse : `/room/<identifiant>`.
-Les scripts `install-demo-cake.mjs` et `seed-demo-character.mjs` installent la
-démo « Cake » d'origine (images, pions, fiche) dans cette salle.
+The room id is the end of its address: `/room/<id>`. The scripts
+`install-demo-cake.mjs` and `seed-demo-character.mjs` install the original
+"Cake" demo (images, tokens, sheet) in that room.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    J["Joueurs<br/>(navigateur)"] -->|pages et API| N["Next.js 16<br/>sur Vercel"]
-    J <-->|temps réel| L["Liveblocks<br/>une salle par table"]
-    N -->|vérifie les droits<br/>avant chaque salle| L
+    J["Players<br/>(browser)"] -->|pages and API| N["Next.js 16<br/>on Vercel"]
+    J <-->|realtime| L["Liveblocks<br/>one room per table"]
+    N -->|checks access<br/>before each room| L
     N <--> D[("Neon PostgreSQL<br/>via Drizzle")]
-    N --> C["Cloudinary<br/>images du plateau"]
+    N --> C["Cloudinary<br/>board images"]
     N --- A["Auth.js<br/>Google · Discord"]
 ```
 
-| Rôle | Outil |
+| Role | Tool |
 | --- | --- |
-| Site et serveur | Next.js 16, React 19, Tailwind CSS 4 |
-| Temps réel (plateau, chat, dés, récit…) | Liveblocks |
-| Comptes, tables, fiches, créations de l'atelier | Neon (PostgreSQL) avec Drizzle |
-| Connexion | Auth.js, avec Google et Discord |
-| Images envoyées par les joueurs | Cloudinary |
-| Dés 3D | Dice Box (three.js) |
-| Résumé co-édité | Lexical et Yjs |
-| Hébergement et tâches de nuit | Vercel |
+| Site and server | Next.js 16, React 19, Tailwind CSS 4 |
+| Realtime (board, chat, dice, story…) | Liveblocks |
+| Accounts, tables, sheets, workshop creations | Neon (PostgreSQL) with Drizzle |
+| Sign-in | Auth.js, with Google and Discord |
+| Images uploaded by players | Cloudinary |
+| 3D dice | Dice Box (three.js) |
+| Co-edited summary | Lexical and Yjs |
+| Hosting and nightly jobs | Vercel |
 
 <details>
-<summary><strong>Où vivent les données</strong></summary>
+<summary><strong>Where the data lives</strong></summary>
 
-- **Neon** : tout ce qui doit durer (comptes, tables et membres, fiches,
-  créations de l'atelier).
-- **Liveblocks** : l'état en direct de chaque table (plateau, messages, dés,
-  récit, progression de l'aventure).
-- **Cloudinary** : les images envoyées sur le plateau.
+- **Neon**: everything that must last (accounts, tables and members, sheets,
+  workshop creations).
+- **Liveblocks**: the live state of each table (board, messages, dice, story,
+  adventure progress).
+- **Cloudinary**: images uploaded to the board.
 
 </details>
 
 <details>
-<summary><strong>Sécurité et accès</strong></summary>
+<summary><strong>Security and access</strong></summary>
 
-- Le serveur vérifie les droits de chaque salle avant de l'ouvrir dans
-  Liveblocks (`lib/db/roomAccess.ts`).
-- Les jets de dés sont tirés et signés côté serveur (`app/api/dice`).
-- Le serveur relit le système de jeu de la table avant d'appliquer un test
+- The server checks access to each room before opening it in Liveblocks
+  (`lib/db/roomAccess.ts`).
+- Dice rolls are made and signed on the server (`app/api/dice`).
+- The server reloads the table's game system before applying a check
   (`app/api/check`).
 
 </details>
 
 <details>
-<summary><strong>Tâches de nuit</strong> (<code>vercel.json</code>)</summary>
+<summary><strong>Nightly jobs</strong> (<code>vercel.json</code>)</summary>
 
-| Heure (UTC) | Route | Effet |
+| Time (UTC) | Route | Effect |
 | --- | --- | --- |
-| 4 h 00 | `/api/demo/reset` | remet la démo de référence à zéro |
-| 4 h 30 | `/api/cron/cleanup-rooms` | supprime les salles abandonnées et les copies de démo inactives, avec leurs images |
+| 4:00 | `/api/demo/reset` | resets the reference demo |
+| 4:30 | `/api/cron/cleanup-rooms` | deletes abandoned rooms and inactive demo copies, with their images |
 
 </details>
 
-## Commandes
+## Commands
 
-| Commande | Effet |
+| Command | Effect |
 | --- | --- |
-| `npm run dev` | serveur de développement (Turbopack) |
-| `npm run build` | vérification des types puis build de production |
-| `npm start` | lance le build de production |
-| `npm test` | types, ESLint, et contrôle des aventures traduites en anglais |
-| `npm run test:e2e` | tests Playwright (build puis navigateur) |
-| `npm run db:studio` | explorer la base avec Drizzle Studio |
+| `npm run dev` | development server (Turbopack) |
+| `npm run build` | type check, then production build |
+| `npm start` | runs the production build |
+| `npm test` | types, ESLint, and a check of the English adventure translations |
+| `npm run test:e2e` | Playwright tests (build, then browser) |
+| `npm run db:studio` | browse the database with Drizzle Studio |
 
-## Organisation du code
+## Code layout
 
 ```text
-app/                  pages (accueil, salles, room/[id], atelier, admin, pages légales, crédits)
-└── api/              routes serveur : salles, fiches, dés, tests, démo, tâches de nuit…
-components/           interface, rangée par zone : canvas, dice, character, chat, gm, atelier…
+app/                  pages (home, rooms, room/[id], workshop, admin, legal pages, credits)
+└── api/              server routes: rooms, sheets, dice, checks, demo, nightly jobs…
+components/           interface, grouped by area: canvas, dice, character, chat, gm, atelier…
 lib/
-├── autoGm/           le MJ automatique et ses aventures (+ versions anglaises dans en/)
-├── db/               schéma de la base et contrôle des accès
-├── gameSystems.ts    les trois systèmes intégrés
-├── customSystem.ts   les systèmes créés dans l'atelier
-├── translations.ts   les textes de l'interface (français et anglais)
-└── themes.ts         les thèmes (couleurs dans app/themes.css)
-public/bibliotheque/  images libres de la bibliothèque
-scripts/              scripts d'administration (base, démo, contrôle de l'anglais)
-tests/                tests Playwright
+├── autoGm/           the automatic GM and its adventures (+ English versions in en/)
+├── db/               database schema and access control
+├── gameSystems.ts    the three built-in systems
+├── customSystem.ts   systems built in the workshop
+├── translations.ts   interface texts (English and French)
+└── themes.ts         themes (colors in app/themes.css)
+public/bibliotheque/  free images of the library
+scripts/              admin scripts (database, demo, English check)
+tests/                Playwright tests
 ```
 
-Le suivi du projet est à la racine : [`JOURNAL.md`](JOURNAL.md) (ce qui a été
-fait) et [`TODO.md`](TODO.md) (ce qui reste à faire).
+Project tracking lives at the root, in French: [`JOURNAL.md`](JOURNAL.md) (what
+has been done) and [`TODO.md`](TODO.md) (what is left). Code comments are in
+French too.
 
-## Contribuer
+## Contributing
 
-Les retours sont les bienvenus : un bug, une idée, une règle mal appliquée ?
-Ouvrez une [issue](https://github.com/QG-informatique/CakeJDR/issues).
+Feedback is welcome: a bug, an idea, a rule applied wrong? Open an
+[issue](https://github.com/QG-informatique/CakeJDR/issues), in English or French.
 
-Avant de proposer une modification :
+Before proposing a change:
 
-1. `npm test` doit passer sans erreur.
-2. Suivre le parcours de test manuel de [`MANUAL_TEST_PLAN.md`](MANUAL_TEST_PLAN.md)
-   pour tout ce qui touche à la table de jeu.
-3. N'ajouter que des ressources libres de droits, avec leur licence sur la page
-   `/credits`.
+1. `npm test` must pass without errors.
+2. Follow the manual test run in [`MANUAL_TEST_PLAN.md`](MANUAL_TEST_PLAN.md)
+   for anything that touches the game table.
+3. Only add royalty-free assets, with their license on the `/credits` page.
 
-## Ressources et licences
+## Assets and licenses
 
-Les règles reprises, les images, les musiques et les sons sont tous libres de
-droits. La licence de chacun est indiquée sur la page
-[Crédits](https://cakejdr.qg-informatique.fr/credits) du site, et dans
-`app/conditions/page.tsx` pour les systèmes de jeu (SRD 5.2 sous CC-BY-4.0,
-BRP sous licence ORC).
+**The code** is under the [MIT license](LICENSE): anyone can reuse, change and
+share it, and host their own version, even commercially, as long as they keep
+the copyright notice and the license text.
+
+**The game rules, images, music and sounds** are not covered by the MIT
+license. They are all royalty-free, each under its own license, listed on the
+site's [Credits](https://cakejdr.qg-informatique.fr/credits) page and in
+`app/conditions/page.tsx` for the game systems (SRD 5.2 under CC-BY-4.0, BRP
+under the ORC License). Reusing them means following those licenses, for
+example crediting their authors.
 
 ---
 
 <div align="center">
 
-Fait avec 🎂 par [QG Informatique](https://www.qg-informatique.fr)
+Made with 🎂 by [QG Informatique](https://www.qg-informatique.fr)
 
 </div>
