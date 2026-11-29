@@ -12,6 +12,8 @@ export type Profile = {
   id?: string
   /** Faux tant que le joueur n'a pas validé son pseudo, à sa première visite. */
   pseudoChosen?: boolean
+  /** Vrai pour le compte admin : sert seulement à afficher le lien vers /admin. */
+  isAdmin?: boolean
 }
 
 type ApiUser = {
@@ -81,5 +83,6 @@ export default function useProfile(): Profile | null {
     color: account.color,
     signedIn: true,
     pseudoChosen: account.pseudoChosen,
+    isAdmin: account.isAdmin,
   }
 }

@@ -1,5 +1,10 @@
 # Journal
 
+## 2026-11-29 — Bouton « Admin » dans le menu des salles
+- Lien « Admin » à côté de « Atelier du MJ », affiché seulement au compte admin (`components/menu/MenuAccueil.tsx`), grâce à `isAdmin` ajouté au profil (`components/app/hooks/useProfile.ts`)
+- Affichage seulement : `/admin` et ses routes revérifient le compte côté serveur
+- Le « 404 » vu par Quentin sur /admin n'apparaît pas dans les journaux Vercel (/admin répond 200) : sans doute une autre adresse tapée ; le bouton évite d'avoir à la taper
+
 ## 2026-11-29 — Connexion Discord réparée
 - Discord renvoie maintenant son identité (`iss`) au retour de connexion ; Auth.js attendait « authjs.dev » et refusait tout (« unexpected iss » dans les journaux Vercel)
 - Correctif : `Discord({ issuer: 'https://discord.com' })` dans `auth.ts`, valeur prise dans la configuration publique de Discord
