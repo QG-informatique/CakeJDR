@@ -1,5 +1,11 @@
 # Journal
 
+## 2026-11-29 — README refait façon grand dépôt GitHub
+- `README.md` réécrit : logo, badges, capture de la table, sommaire, fonctionnalités en grille, démarrage rapide, schéma d'architecture (Mermaid), contribuer, licences
+- Infos remises à jour : MJ automatique sur tous les systèmes, démo de 30 min en trois chapitres, atelier complet, code d'invitation dans le panneau du MJ
+- Captures prises sur le site en ligne (accueil) et en local dans la salle de test jetable (table), rangées dans `docs/images/`
+Reste ouvert : description et adresse du dépôt GitHub encore anciennes (« simple website… », cake-jdr.vercel.app) ; pas de fichier LICENSE
+
 ## 2026-11-19 — Rangement de C:\DEV : nouveaux chemins
 - Projet déplacé de `C:\DEV\CakeJDR` vers `C:\DEV\Sites web\Site CakeJDR` ; chemins vers `CakeJDR-themes` et `CakeJDR-V2` passés dans `C:\DEV\Archives\` (`PLAN-REFONTE.md`, `TODO.md`), commentaire de `components/ui/CreditQG.tsx` pointé vers `Sites web\CLAUDE.md`
 - Aucun chemin en dur dans les scripts, `package.json`, `.claude/launch.json` ni les `.env` ; `npm test` passe depuis le nouveau dossier
